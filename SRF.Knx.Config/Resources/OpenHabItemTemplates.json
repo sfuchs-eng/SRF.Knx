@@ -278,7 +278,7 @@
     {
       "Template": {
         "Type": "Switch",
-        "ValueFormat": "fix DPT=1.017",
+        "DataType": "1.017",
         "Icon": "led_r1",
         "IsWritable": true,
         "IsReadable": true

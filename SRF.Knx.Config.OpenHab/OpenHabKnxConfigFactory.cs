@@ -303,6 +303,7 @@ public class OpenHabKnxConfigFactory : IOpenHabKnxConfigFactory
                 ohgac.Name = gac.LegacyGAC.Name;
                 ohgac.Label = gac.LegacyGAC.Label;
                 ohgac.DPTs = gac.LegacyGAC.DataType;
+
                 ohgac.AdditionalGA = gac.LegacyGAC.AdditionalGA;
                 ohgac.EntryStatus = ExtraConfigStatus.Fresh | (gac.LegacyGAC.IsNew ? ExtraConfigStatus.Automatic : ExtraConfigStatus.Manual);
                 ohgac.Groups = gac.LegacyGAC.Groups;
@@ -524,6 +525,10 @@ public class OpenHabKnxConfigFactory : IOpenHabKnxConfigFactory
 
         // Icon & ItemType set via Template-Matching; other overrides possible (e.g. DataType):
         itemTemplates.SetDefaultConfig(ets, extra, ohgac);
+
+        // DPT 1.017 is the trigger subtype for DPST-1-17. It must not be reduced to generic DPT 1.001. -- but this should be done properly via templating or DPT mapping instead of hardcoding it here.
+        //if (ets.HasValidDPT && ets.DPT.EtsFormat == "DPST-1-17")
+        //    ohgac.Channel.DPTs = "1.017";
 
         // DPT might need an override after the templating is over
         if (!string.IsNullOrWhiteSpace(requestDptsOverride))
